@@ -14,6 +14,7 @@ Working on bug fixes for version 1.3 release.
 - Customer transaction list
 - Enhanced discounts
 - Finalise Food & beverage functionality?
+- Get rid of all embedded html in javascript. Replace with HTML template & clone();
 
 ### Ideas for future versions
 

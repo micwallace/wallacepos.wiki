@@ -13,6 +13,7 @@ Working on bug fixes for version 1.3 release.
 - Stored items csv import
 - Customer transaction list
 - Enhanced discounts
+- Finalise Food & beverage functionality?
 
 ### Ideas for future versions
 

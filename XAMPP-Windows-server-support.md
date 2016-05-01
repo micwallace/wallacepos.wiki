@@ -13,7 +13,7 @@ Note: XAMPP support is a work in progress and is not officially supported.
 `cd htdocs\wpos\api`
 `run command node server.js`
 
-A. Start With Xampp Configuration (assume fresh install)...
+###A. Start With Xampp Configuration (assume fresh install)...
 
    enable mod_proxy_http & mod_proxy_wstunnel in C:\xampp\apache\conf\httpd.conf 
    (uncomment their entries in the config file)
@@ -26,54 +26,55 @@ A. Start With Xampp Configuration (assume fresh install)...
 
    edit C:\xampp\apache\conf\extra\httpd-vhosts.conf
 
-`<VirtualHost *:443>`
+    <VirtualHost *:443>
 
-`DocumentRoot /xampp/htdocs/wpos`
-`ServerName 127.0.0.1`
+    DocumentRoot /xampp/htdocs/wpos
+    ServerName 127.0.0.1
 
-`#ErrorLog ${APACHE_LOG_DIR}/error.log`
-`#CustomLog ${APACHE_LOG_DIR}/access.log combined`
+    #ErrorLog ${APACHE_LOG_DIR}/error.log
+    #CustomLog ${APACHE_LOG_DIR}/access.log combined
 
-`SSLEngine on`
-`SSLCipherSuite !ADH:!DSS:!RC4:HIGH:+3DES:+RC4`
-`SSLProtocol all -SSLv2 -SSLv3`
-`SSLCertificateFile /xampp/apache/conf/ssl.crt/server.crt`
-`SSLCertificateKeyFile /xampp/apache/conf/ssl.key/server.key`
+    SSLEngine on
+    SSLCipherSuite !ADH:!DSS:!RC4:HIGH:+3DES:+RC4
+    SSLProtocol all -SSLv2 -SSLv3
+    SSLCertificateFile /xampp/apache/conf/ssl.crt/server.crt
+    SSLCertificateKeyFile /xampp/apache/conf/ssl.key/server.key
 
-`<Directory /xampp/htdocs/wpos >`
-    `AllowOverride all`
-`</Directory>`
+    <Directory /xampp/htdocs/wpos >
+        AllowOverride all
+    </Directory>
 
-`# WSPROXY CONF`
-`ProxyRequests Off`
-`ProxyPreserveHost On`
-`<Proxy *>`
-    `Order deny,allow`
-    `Allow from all`
-`</Proxy>`
-`ProxyPass /socket.io/1/websocket/ ws://localhost:8080/socket.io/1/websocket/`
-`ProxyPassReverse /socket.io/1/websocket/ ws://localhost:8080/socket.io/1/websocket`
-`ProxyPass /socket.io/ http://localhost:8080/socket.io/`
-`ProxyPassReverse /socket.io/ http://localhost:8080/socket.io/`
-`<Location /socket.io>`
-    `Order allow,deny`
-    `Allow from all`
-`</Location>`
-`</VirtualHost>`
+    # WSPROXY CONF
+    ProxyRequests Off
+    ProxyPreserveHost On
+    <Proxy *>
+        Order deny,allow
+        Allow from all
+    </Proxy>
+    ProxyPass /socket.io/1/websocket/ ws://localhost:8080/socket.io/1/websocket/
+    ProxyPassReverse /socket.io/1/websocket/ ws://localhost:8080/socket.io/1/websocket
+    ProxyPass /socket.io/ http://localhost:8080/socket.io/
+    ProxyPassReverse /socket.io/ http://localhost:8080/socket.io/
+    <Location /socket.io>
+        Order allow,deny
+        Allow from all
+    </Location>
+    
+    </VirtualHost>
 
-B. Next nodejs, yucks...
+###B. Next nodejs, yucks...
 
-    add C:\xampp to the PATH environment variable on the machine, stop apache, reboot XAMPP control program, start apache.
+   add C:\xampp to the PATH environment variable on the machine, stop apache, reboot XAMPP control program, start apache.
 
-    download node,exe and npm (and npm's node_modules folder) and place it in the folder C:\xampp\
+   download node,exe and npm (and npm's node_modules folder) and place it in the folder C:\xampp\
 
-    run npm install socket.io as per instructions (the node_modules\socket.io folder created should be in C:\xampp\htdocs\wpos\api\ folder), So you should get:
+   run npm install socket.io as per instructions (the node_modules\socket.io folder created should be in C:\xampp\htdocs\wpos\api\ folder), So you should get:
 
-    `C:\xampp\htdocs\wpos\api\node_modules\socket.io\`
+   `C:\xampp\htdocs\wpos\api\node_modules\socket.io\`
 
 FINALLY...
 
-C. Run https://localhost/installer
+###C. Run https://localhost/installer
 
 There are a few errors, nodejs related ones are important. To check if installed properly
 

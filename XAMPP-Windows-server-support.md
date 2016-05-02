@@ -4,15 +4,17 @@
 
 Note: XAMPP support is a work in progress and is not officially supported.
 
-> I got it to work on xampp (v5.6.19 - Windows 32-bit). This comment will be edited as and when problems are found. My path to the application is C:\xampp\htdocs\wpos
+> I got it to work on xampp (v5.6.19 - Windows 32-bit). This comment will be edited as and when problems are found. My path to the application is C:\xampp\htdocs\wpos. Later versions of XAMPP not tested yet, there may be an issue with MySQL 5.7 due to changes in GROUP BY as identified by https://github.com/micwallace/wallacepos/issues/40
 
 > NOTE THIS FOR LATER: Feed Server Cannot Start, a lot of linux commands will not work, but so far it is NOT a showstopper. Can still detect POS and run feeds.
-> a) MUST use https://localhost/ instead of https://127.0.0.1/
-> b) start manually, open shell using xampp control panel
 
-`cd htdocs\wpos\api`
-`run command node server.js`
+a) MUST use https://localhost/ instead of https://127.0.0.1/
 
+b) start feed server manually, open shell using xampp control panel and run the following commands:
+````
+cd htdocs\wpos\api
+run command node server.js
+````
 ###A. Start With Xampp Configuration (assume fresh install)...
 
    enable mod_proxy_http & mod_proxy_wstunnel in C:\xampp\apache\conf\httpd.conf 
@@ -21,10 +23,12 @@ Note: XAMPP support is a work in progress and is not officially supported.
    mod_rewrite already enabled - no action needed on this, FYI only
 
    curl and gd modules seem to also have been enabled - no action needed on this, FYI only
+
+````
    extension=php_curl.dll
    extension=php_gd2.dll
-
-   edit C:\xampp\apache\conf\extra\httpd-vhosts.conf
+````
+   edit C:\xampp\apache\conf\extra\httpd-vhosts.conf, adding the text in the block below:
 
     <VirtualHost *:443>
 

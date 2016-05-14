@@ -5,6 +5,8 @@ Please refer to the FAQ for printer set up and receipt customisation.
 
 Please refer to this guide to setup kiosk mode browser printing in Google Chrome (and other chrome based browsers):
 
+[https://github.com/micwallace/wallacepos/wiki/Kiosk-Printing-in-Chrome](https://github.com/micwallace/wallacepos/wiki/Kiosk-Printing-in-Chrome)
+
 # Install Upgrade instructions
 
 ## Installation

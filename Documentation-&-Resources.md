@@ -24,7 +24,9 @@ A major version is defined by a different version number. They contain a databas
 1. Backup your database and configuration files (/library/wpos/.config.json & .dbconfig.json)
 
 2. Update files. If you used git clone to install, simply pull the latest changes from origin by running:
+   
    `git pull`
+   
    `git checkout {version_tag} (ie. v1.3)`
 
 3. Restore the configuration files you backed up in step 1 if needed.

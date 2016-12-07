@@ -4,7 +4,6 @@ These are examples of the websocket proxy config required by the POS.
 
 ## Version 1.4.0 or later
 
-    ```
         <VirtualHost *:443>
              DocumentRoot %/your_install_dir%
              ServerName %your.server.fqdn%
@@ -41,11 +40,8 @@ These are examples of the websocket proxy config required by the POS.
              </Location>
         </VirtualHost>
 
-    ```
-
 ## Pre version 1.4.0
 
-    ```
         <VirtualHost *:443>
              DocumentRoot %/your_install_dir%
              ServerName %your.server.fqdn%
@@ -80,5 +76,3 @@ These are examples of the websocket proxy config required by the POS.
                      Allow from all
              </Location>
         </VirtualHost>
-
-    ```

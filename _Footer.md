@@ -1,0 +1,1 @@
+batche delete of inventory
